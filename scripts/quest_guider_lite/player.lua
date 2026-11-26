@@ -141,6 +141,7 @@ local function onInit()
     tracking.init()
     playerQuests.init()
     questLog.init()
+    playerInventory.snapshot()
 end
 
 
@@ -152,6 +153,12 @@ local function teleportedCallback()
 end
 
 
+local function handleInventoryItems(preserveDifference)
+    playerInventory.snapshot(preserveDifference)
+    questLog.handleInventory()
+end
+
+
 local function onLoad(data)
     localStorage.initPlayerStorage(data)
     killCounter.initByStorageData(localStorage.data)
@@ -159,6 +166,7 @@ local function onLoad(data)
     tracking.init()
     playerQuests.init()
     questLog.init()
+    playerInventory.snapshot()
     async:newUnsavableSimulationTimer(0.1, function ()
         teleportedCallback()
     end)
@@ -166,6 +174,9 @@ end
 
 
 local function onSave()
+    pcall(function ()
+        handleInventoryItems()
+    end)
     local data = {}
     localStorage.save(data)
     return data
@@ -469,11 +480,6 @@ local function toggleMenu(withoutMenuMode)
     end
 end
 
-
-local function handleInventoryItems(preserveDifference)
-    playerInventory.snapshot(preserveDifference)
-    questLog.handleInventory()
-end
 
 local function toggleJournalMenu()
     handleInventoryItems()
@@ -1073,6 +1079,7 @@ local onQuestUpdateTimerStarted = false
 local dialogueMenuActor = nil
 local lastDialogueTimestamp = 0
 local lastDialogueId
+local oldUIMode
 
 return {
     interfaceName = commonData.interfaceName,
@@ -1152,6 +1159,13 @@ return {
         onMouseButtonPress = onMouseButtonPress,
         onMouseWheel = onMouseWheel,
         onMouseButtonRelease = onMouseButtonRelease,
+        _onUiModeChanged = function ()
+            local newMode = I.UI.getMode()
+            if newMode == "Dialogue" or oldUIMode == "Container" then
+                handleInventoryItems()
+            end
+            oldUIMode = newMode
+        end
     },
     eventHandlers = {
         UiModeChanged = function (e)
@@ -1167,7 +1181,7 @@ return {
             elseif e.newMode == "Dialogue" then
                 dialogueMenuActor = e.arg
                 if not commonData.isDialogueResponseAvailable() then
-                    handleInventoryItems()
+                    questLog.handleInventory()
                 end
             elseif e.oldMode == "Container" or e.newMode == "Loading" or e.oldMode == "Interface" then
                 handleTracking()
