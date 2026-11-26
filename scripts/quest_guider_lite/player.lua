@@ -63,8 +63,8 @@ local questBoxUpdateQueue = {}
 local questBoxUpdateTimer = nil
 local lastUiModeTimestamp = 0
 
--- delay 1 frame to avoid errors when other mods create the same layer at the same time
-realTimer.newTimer(0, function ()
+-- delay to avoid errors when other mods create the same layer at the same time
+async:newUnsavableSimulationTimer(0.01, function ()
     pcall(function ()
         if not ui.layers.indexOf(commonData.messageLayer) then
             ui.layers.insertBefore("DragAndDrop", commonData.messageLayer, { interactive = true })
