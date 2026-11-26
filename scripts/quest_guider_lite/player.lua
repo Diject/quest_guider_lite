@@ -1018,16 +1018,17 @@ local function replaceJournalMessage()
     if config.data.journal.overrideJournal or
         config.data.message.replaceJournal >= 40 then return end
 
-    local AdvWMap = I.AdvancedWorldMap
-    if AdvWMap then
-        local mapMenu = AdvWMap.getMapMenu()
-        if mapMenu and mapMenu:isVisible() or
-            not mapMenu and AdvWMap.version >= 23 and AdvWMap.hasActiveMenus() then return end
-
-    end
-
     realTimer.newTimer(0.1, function ()
         if menuHandler.hasActiveMenus() then return end
+
+        local AdvWMap = I.AdvancedWorldMap
+        if AdvWMap then
+            local mapMenu = AdvWMap.getMapMenu()
+            if mapMenu and mapMenu.isVisible and mapMenu:isVisible() or
+                    not mapMenu and AdvWMap.version >= 23 and AdvWMap.hasActiveMenus() then
+                return
+            end
+        end
 
         if config.data.message.replaceJournal % 10 == 0 then
             menuHandler.registerMenu(commonData.messageBoxMenuId, messageBox.newSimple{
