@@ -513,7 +513,7 @@ function questBoxMeta._fillJournal(self, content, params)
                             itemName,
                             config.data.ui.defaultColor:asHex()
                         ),
-                        count = playerInventory.getCount(qInfo.obj)
+                        count = playerInventory.getCount(qI.obj or "")
                     }
                 ))
                 stepsToSkip = stepsToSkip + 1
