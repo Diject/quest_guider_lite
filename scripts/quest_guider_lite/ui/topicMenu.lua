@@ -474,6 +474,7 @@ topicMenuMeta.selectTopic = function (self, topicId, force)
         content = topicContent,
         contentHeight = 0,
         autoOptimize = true,
+        hideScrollBtns = true,
         withoutBorders = true,
     }
 
@@ -991,6 +992,7 @@ local function create(params)
         content = topicsContent,
         contentHeight = 0,
         autoOptimize = true,
+        hideScrollBtns = true,
         withoutBorders = true,
     }
 

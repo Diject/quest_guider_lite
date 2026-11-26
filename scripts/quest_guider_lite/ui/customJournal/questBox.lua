@@ -1285,6 +1285,7 @@ function this.create(params)
         content = journalContent,
         contentHeight = 0,
         autoOptimize = true,
+        hideScrollBtns = true,
         userData = userData
     }
 

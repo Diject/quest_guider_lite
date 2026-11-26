@@ -1360,6 +1360,7 @@ local function create(params)
         scrollAmount = params.size.y / 5,
         contentHeight = 0,
         autoOptimize = true,
+        hideScrollBtns = true,
         content = questsContent
     }
     local sBoxMeta = questListBox.userData.scrollBoxMeta ---@diagnostic disable-line: need-check-nil

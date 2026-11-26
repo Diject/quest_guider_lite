@@ -717,6 +717,7 @@ topicMenuMeta.selectTracked = function (self, trackedId)
         contentHeight = 0,
         leftOffset = params.fontSize / 3,
         autoOptimize = true,
+        hideScrollBtns = true,
         withoutBorders = true,
     }
 
@@ -1427,6 +1428,7 @@ function this.createContent(params)
         contentHeight = 0,
         withoutBorders = true,
         autoOptimize = true,
+        hideScrollBtns = true,
     }
 
     local trackingList = {

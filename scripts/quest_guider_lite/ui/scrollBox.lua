@@ -295,6 +295,7 @@ end
 ---@field userData table?
 ---@field withoutBorders boolean?
 ---@field autoOptimize boolean?
+---@field hideScrollBtns boolean?
 
 
 ---@param params questGuider.ui.scrollBox.params
@@ -360,11 +361,19 @@ return function(params)
         timer = realTimer.newTimer(1, func)
     end
 
-    meta.scrollBarMinMax = {
-        14 + config.data.ui.scrollArrowSize,
-        meta.innnerSize.y - (10 + 4 * config.data.ui.scrollArrowSize),
-    }
-    meta.scrollBarMinMax[3] = meta.scrollBarMinMax[2] - meta.scrollBarMinMax[1]
+    if params.hideScrollBtns then
+        meta.scrollBarMinMax = {
+            2,
+            meta.innnerSize.y - 3 * config.data.ui.scrollArrowSize,
+            meta.innnerSize.y - 2 - 3 * config.data.ui.scrollArrowSize
+        }
+    else
+        meta.scrollBarMinMax = {
+            14 + config.data.ui.scrollArrowSize,
+            meta.innnerSize.y - (10 + 4 * config.data.ui.scrollArrowSize),
+        }
+        meta.scrollBarMinMax[3] = meta.scrollBarMinMax[2] - meta.scrollBarMinMax[1]
+    end
 
     local contentData
 
@@ -467,51 +476,53 @@ return function(params)
         },
     }
 
-    contentData.content:add(button{
-        position = util.vector2(params.size.x - 4, 4),
-        anchor = util.vector2(1, 0),
-        icon = iconUp,
-        iconSize = util.vector2(config.data.ui.scrollArrowSize, config.data.ui.scrollArrowSize),
-        alpha = 0.7,
-        parentScrollBoxUserData = contentData.userData,
-        useDefaultBtnTemplate = true,
-        updateFunc = params.updateFunc,
-        event = function (layout)
-            if not lockEvent then
-                meta:scrollUp(meta.params.scrollAmount or 24)
+    if not params.hideScrollBtns then
+        contentData.content:add(button{
+            position = util.vector2(params.size.x - 4, 4),
+            anchor = util.vector2(1, 0),
+            icon = iconUp,
+            iconSize = util.vector2(config.data.ui.scrollArrowSize, config.data.ui.scrollArrowSize),
+            alpha = 0.7,
+            parentScrollBoxUserData = contentData.userData,
+            useDefaultBtnTemplate = true,
+            updateFunc = params.updateFunc,
+            event = function (layout)
+                if not lockEvent then
+                    meta:scrollUp(meta.params.scrollAmount or 24)
+                end
+            end,
+            mousePress = function (layout)
+                lockEvent = false
+                startScrollTimer(0, meta.params.scrollAmount / 5 or 12)
+            end,
+            mouseRelease = function (layout)
+                stopScrollTimer()
             end
-        end,
-        mousePress = function (layout)
-            lockEvent = false
-            startScrollTimer(0, meta.params.scrollAmount / 5 or 12)
-        end,
-        mouseRelease = function (layout)
-            stopScrollTimer()
-        end
-    })
+        })
 
-    contentData.content:add(button{
-        position = util.vector2(params.size.x - 4, params.size.y - 4),
-        anchor = util.vector2(1, 1),
-        icon = iconDown,
-        iconSize = util.vector2(config.data.ui.scrollArrowSize, config.data.ui.scrollArrowSize),
-        alpha = 0.7,
-        parentScrollBoxUserData = contentData.userData,
-        useDefaultBtnTemplate = true,
-        updateFunc = params.updateFunc,
-        event = function (layout)
-            if not lockEvent then
-                meta:scrollDown(meta.params.scrollAmount or 24)
+        contentData.content:add(button{
+            position = util.vector2(params.size.x - 4, params.size.y - 4),
+            anchor = util.vector2(1, 1),
+            icon = iconDown,
+            iconSize = util.vector2(config.data.ui.scrollArrowSize, config.data.ui.scrollArrowSize),
+            alpha = 0.7,
+            parentScrollBoxUserData = contentData.userData,
+            useDefaultBtnTemplate = true,
+            updateFunc = params.updateFunc,
+            event = function (layout)
+                if not lockEvent then
+                    meta:scrollDown(meta.params.scrollAmount or 24)
+                end
+            end,
+            mousePress = function (layout)
+                lockEvent = false
+                startScrollTimer(1, meta.params.scrollAmount / 5 or 12)
+            end,
+            mouseRelease = function (layout)
+                stopScrollTimer()
             end
-        end,
-        mousePress = function (layout)
-            lockEvent = false
-            startScrollTimer(1, meta.params.scrollAmount / 5 or 12)
-        end,
-        mouseRelease = function (layout)
-            stopScrollTimer()
-        end
-    })
+        })
+    end
 
     if params.userData then
         tableLib.copy(params.userData, contentData.userData)
