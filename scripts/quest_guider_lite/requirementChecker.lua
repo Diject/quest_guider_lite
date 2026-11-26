@@ -733,6 +733,10 @@ function this.checkBlock(block, params, player)
     local function processReq(req)
         if not dataFuncs[req.type] then return end
 
+        if req.type == "GLB" and req.variable == "random100" then
+            return
+        end
+
         if (params.ignoredTypes and params.ignoredTypes[req.type]) or
                 (params.allowedTypes and not params.allowedTypes[req.type]) then
             table.insert(ignoredRequirements, req)
