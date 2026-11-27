@@ -363,17 +363,16 @@ return function(params)
 
     if params.hideScrollBtns then
         meta.scrollBarMinMax = {
-            2,
-            meta.innnerSize.y - 3 * config.data.ui.scrollArrowSize,
-            meta.innnerSize.y - 2 - 3 * config.data.ui.scrollArrowSize
+            4,
+            meta.innnerSize.y - (params.withoutBorders and 0 or 4) - 3 * config.data.ui.scrollArrowSize,
         }
     else
         meta.scrollBarMinMax = {
             14 + config.data.ui.scrollArrowSize,
             meta.innnerSize.y - (10 + 4 * config.data.ui.scrollArrowSize),
         }
-        meta.scrollBarMinMax[3] = meta.scrollBarMinMax[2] - meta.scrollBarMinMax[1]
     end
+    meta.scrollBarMinMax[3] = meta.scrollBarMinMax[2] - meta.scrollBarMinMax[1]
 
     local contentData
 
